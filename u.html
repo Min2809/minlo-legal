@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nhắn tin trên Minlo</title><link rel="stylesheet" href="style.css"><link rel="icon" href="icon.png"></head>
+<body><header><img src="icon.png" alt=""><h1>Minlo</h1><p id="who">Nhắn tin riêng tư, nhẹ nhàng.</p></header>
+<main style="text-align:center">
+<p>Đang mở Minlo…</p>
+<p><a id="open" href="#" style="display:inline-block;padding:14px 24px;border-radius:16px;background:linear-gradient(135deg,#785cfa,#f26b9e);color:#fff;font-weight:600;text-decoration:none">Mở trong Minlo</a></p>
+<p class="small">Chưa có Minlo? <a href="https://apps.apple.com/app/id6840032648">Tải trên App Store</a></p>
+</main>
+<script>
+  const n = (new URLSearchParams(location.search).get('n') || '').toLowerCase().replace(/[^a-z0-9_.]/g, '').slice(0, 20);
+  if (n) {
+    document.getElementById('who').textContent = 'Nhắn tin với @' + n + ' trên Minlo';
+    const target = 'minlo://u/' + n;
+    document.getElementById('open').href = target;
+    setTimeout(() => { location.href = target; }, 300);
+  }
+</script>
+</body></html>
